@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import '../styles/pages/home.css';
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<Base title={SITE_TITLE} description={SITE_DESCRIPTION}>
+	<section class="hero">
+		<h1>👋 ¡Hola! Bienvenido a mi blog</h1>
+		<p>
+			Un espacio donde comparto mis ideas, aprendizajes y proyectos sobre desarrollo web
+			y tecnología. Aquí encontrarás artículos sobre las herramientas y técnicas que uso
+			en mi día a día.
+		</p>
+	</section>
+
+	<section class="posts">
+		<h2>Últimos artículos</h2>
+		<ul>
+			{
+				posts.map((post) => (
+					<li>
+						<a href={`/blog/${post.id}/`}>
+							<h3 class="title">{post.data.title}</h3>
+							<p class="date">
+								<FormattedDate date={post.data.pubDate} />
+							</p>
+							<p class="description">{post.data.description}</p>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+</Base>
