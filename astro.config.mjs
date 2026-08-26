@@ -12,7 +12,7 @@ export default defineConfig({
 		{
 			provider: fontProviders.local(),
 			name: 'Atkinson',
-			cssVariable: '--font-atkinson',
+			cssVariable: '--font-body',
 			fallbacks: ['sans-serif'],
 			options: {
 				variants: [
@@ -30,6 +30,23 @@ export default defineConfig({
 					},
 				],
 			},
+		},
+		{
+			provider: fontProviders.fontsource(),
+			name: 'Space Grotesk',
+			cssVariable: '--font-display',
+			weights: [500, 700],
+			styles: ['normal'],
+			fallbacks: ['sans-serif'],
+		},
+		{
+			provider: fontProviders.fontsource(),
+			name: 'JetBrains Mono',
+			cssVariable: '--font-mono',
+			weights: [400],
+			styles: ['normal'],
+			subsets: ['latin', 'latin-ext'],
+			fallbacks: ['monospace'],
 		},
 	],
 });

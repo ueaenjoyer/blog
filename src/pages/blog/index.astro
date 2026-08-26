@@ -1,10 +1,7 @@
 ---
-import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
-import BaseHead from '../../components/BaseHead.astro';
-import Footer from '../../components/Footer.astro';
+import Base from '../../layouts/Base.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
-import Header from '../../components/Header.astro';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../../consts';
 import '../../styles/pages/blog.css';
 
@@ -13,34 +10,25 @@ const posts = (await getCollection('blog')).sort(
 );
 ---
 
-<!doctype html>
-<html lang="es">
-	<head>
-		<BaseHead title={`Blog | ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
-	</head>
-	<body class="blog-list">
-		<Header />
-		<main>
-			<section>
-				<ul>
-					{
-						posts.map((post) => (
-							<li>
-								<a href={`/blog/${post.id}/`}>
-									{post.data.heroImage && (
-										<Image width={720} height={360} src={post.data.heroImage} alt="" />
-									)}
-									<h4 class="title">{post.data.title}</h4>
-									<p class="date">
-										<FormattedDate date={post.data.pubDate} />
-									</p>
-								</a>
-							</li>
-						))
-					}
-				</ul>
-			</section>
-		</main>
-		<Footer />
-	</body>
-</html>
+<Base title={`Blog | ${SITE_TITLE}`} description={SITE_DESCRIPTION}>
+	<h1 class="blog-heading">Artículos</h1>
+	<ul class="blog-list">
+		{
+			posts.map((post) => (
+				<li class="blog-item">
+					<time class="blog-date" datetime={post.data.pubDate.toISOString()}>
+						<FormattedDate date={post.data.pubDate} />
+					</time>
+					<div class="blog-content">
+						<a href={`/blog/${post.id}/`} class="blog-link">
+							<h2 class="blog-title">{post.data.title}</h2>
+						</a>
+						{post.data.description && (
+							<p class="blog-description">{post.data.description}</p>
+						)}
+					</div>
+				</li>
+			))
+		}
+	</ul>
+</Base>

@@ -7,7 +7,7 @@ heroImage: '../../assets/blog-placeholder-1.jpg'
 
 # ¡Hola mundo! 🚀
 
-Bienvenido a mi blog personal. Este es el primer artículo y quiero aprovechar para contarte un poco sobre lo que encontrarás aquí.
+Bienvenido a mi blog personal. Este es el primer artículo y quiero aprovechar para contarte un poco sobre lo que encontrarás aquí, este creo es como mi tercer blog pero es el primero que publico abiertamente en mis redes.
 
 ## ¿Por qué un blog?
 
@@ -18,17 +18,22 @@ Este blog será un espacio donde:
 - Comparto lo que voy aprendiendo sobre desarrollo web
 - Documento proyectos personales
 - Escribo sobre herramientas y tecnologías que me parecen interesantes
+- IA mucha IA es lo que esta de moda (frase chistosa burlona se que es importante pero hay mucha desiformacion y mal uso)
 
-## ¿Qué tecnologías uso?
+## ¿Cómo esta hecho el blog?
 
 Este blog está construido con [Astro](https://astro.build/), un framework moderno que me permite escribir contenido en Markdown y generar un sitio estático súper rápido.
 
 Algunas de las tecnologías que me interesan y sobre las que escribiré:
 
-- **JavaScript / TypeScript** - El lenguaje del día a día
+- **Python** - Lenguaje "sencillo" usado en gran parte para experimentos con modelos de lenguaje
+- **Kiro** - Asistente de IA para codigo
+- **Ollama / lmstudio / modelos locales** Poder ejecutar me llama mucho la antencion sobre todo por la privacidad y no tener que pagaqr una mensualidad 
 - **Astro** - Para sitios estáticos y blogs
 - **Node.js** - Para el backend
 - **Git** - Control de versiones
+
+Si bien el codigo es en gran parte generado por modelos de lenguaje pre-entrenados los post del blog  son de mi autoria aveces ocupo un poco de ayuda solo para ordenas mis ideas.
 
 ## ¿Qué sigue?
 

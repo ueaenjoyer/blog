@@ -22,3 +22,12 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+
+# documentation/notes
+BITACORA.md
+
+# kiro/agents config
+.kiro/
+.agents/
+skills-lock.json

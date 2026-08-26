@@ -11,28 +11,28 @@ const posts = (await getCollection('blog')).sort(
 ---
 
 <Base title={SITE_TITLE} description={SITE_DESCRIPTION}>
-	<section class="hero">
-		<h1>👋 ¡Hola! Bienvenido a mi blog</h1>
-		<p>
-			Un espacio donde comparto mis ideas, aprendizajes y proyectos sobre desarrollo web
-			y tecnología. Aquí encontrarás artículos sobre las herramientas y técnicas que uso
-			en mi día a día.
-		</p>
+	<section class="hero" aria-label="Introducción">
+		<h1 class="hero-name">John Cueva<span class="cursor" aria-hidden="true"></span></h1>
+		<p class="hero-tagline">Escribo sobre las cosas que desarmo, armo y a veces rompo.</p>
 	</section>
 
-	<section class="posts">
-		<h2>Últimos artículos</h2>
-		<ul>
+	<section class="posts" aria-label="Artículos recientes">
+		<h2 class="posts-heading">Artículos</h2>
+		<ul class="post-list">
 			{
 				posts.map((post) => (
-					<li>
-						<a href={`/blog/${post.id}/`}>
-							<h3 class="title">{post.data.title}</h3>
-							<p class="date">
-								<FormattedDate date={post.data.pubDate} />
-							</p>
-							<p class="description">{post.data.description}</p>
-						</a>
+					<li class="post-item">
+						<time class="post-date" datetime={post.data.pubDate.toISOString()}>
+							<FormattedDate date={post.data.pubDate} />
+						</time>
+						<div class="post-content">
+							<a href={`/blog/${post.id}/`} class="post-link">
+								<h3 class="post-title">{post.data.title}</h3>
+							</a>
+							{post.data.description && (
+								<p class="post-description">{post.data.description}</p>
+							)}
+						</div>
 					</li>
 				))
 			}
