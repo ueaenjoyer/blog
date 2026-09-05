@@ -1,63 +1,70 @@
-# Astro Starter Kit: Blog
+# Blog personal — John Cueva
 
-```sh
-npm create astro@latest -- --template blog
-```
+Blog personal en español (con algunas entradas en inglés) construido con [Astro](https://astro.build). Publicado en `blog.ionchino.lat` y desplegado como assets estáticos en Cloudflare Workers.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Stack
 
-Features:
+- **Astro 7** + TypeScript estricto, sin framework UI ni Tailwind (CSS plano en `src/styles/`)
+- **Content Collections** para los posts (`src/content/blog/`, frontmatter validado con zod)
+- **Integraciones:** `@astrojs/mdx`, `@astrojs/rss`, `@astrojs/sitemap`
+- **Fuentes** vía Astro Fonts API (Atkinson local, Space Grotesk y JetBrains Mono de Fontsource)
+- **Deploy:** Cloudflare Workers (`wrangler.jsonc` sirve `./dist`)
 
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and Open Graph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## Estructura
 
 ```text
-├── public/
+├── public/            # Assets estáticos + _headers (cabeceras solo en el edge de Cloudflare)
 ├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
+│   ├── assets/        # Imágenes procesadas por Astro (heroes, capturas de posts)
+│   ├── components/    # Componentes .astro (Header, Footer, BaseHead, ShareLinks…)
+│   ├── content/blog/  # Posts en Markdown; traducciones al inglés en en/
+│   ├── layouts/       # Base.astro y BlogPost.astro
+│   ├── pages/         # Rutas: index, about, blog/, rss.xml.js
+│   └── styles/        # CSS por components/, layouts/ y pages/ + global.css
+├── astro.config.mjs   # site, integraciones y fuentes
+└── wrangler.jsonc     # Config de deploy en Cloudflare
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Comandos
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Todos se ejecutan desde esta carpeta:
 
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
+| Comando               | Acción                                        |
+| :-------------------- | :-------------------------------------------- |
+| `npm install`         | Instala dependencias                          |
+| `npm run dev`         | Servidor local en `localhost:4321`            |
+| `npx astro dev --background` | Servidor en segundo plano (`logs` / `status` / `stop` para gestionarlo) |
+| `npm run build`       | Genera el sitio estático en `./dist/`         |
+| `npm run preview`     | Previsualiza el build localmente              |
+| `npm run astro -- --help` | Ayuda de la CLI de Astro                   |
 
-Any static assets, like images, can be placed in the `public/` directory.
+No hay scripts de lint, tests ni typecheck. `tsconfig.json` incluye los tipos generados `.astro/types.d.ts`: ejecuta `npx astro sync` (o arranca el dev server) una vez antes de esperar que resuelvan los tipos.
 
-## 🧞 Commands
+## Escribir un post
 
-All commands are run from the root of the project, from a terminal:
+Crea un `.md` en `src/content/blog/` con este frontmatter:
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+```yaml
+---
+title: 'Título del post'
+description: 'Descripción corta para SEO y listados (máx. ~160 caracteres).'
+pubDate: 2026-09-05
+updatedDate: 2026-09-10   # opcional
+heroImage: '../../assets/mi-imagen.png'   # opcional, se optimiza con astro:assets
+---
+```
 
-## 👀 Want to learn more?
+Notas:
 
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- Los posts se listan en `/blog` ordenados por `pubDate` descendente; el slug es el nombre del archivo.
+- Imágenes inline: usa rutas relativas al asset (`../../assets/…`, `../../../assets/…` desde `en/`). Astro las optimiza.
+- `site` en `astro.config.mjs` alimenta canonical, Open Graph, sitemap, RSS y botones de compartir: si cambia el dominio, actualízalo ahí y revisa `src/consts.ts`.
+- La imagen hero llega a `og:image` automáticamente vía `BlogPost.astro` → `BaseHead.astro`.
 
-## Credit
+## Deploy
 
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+El sitio es 100% estático (`output` por defecto). `wrangler.jsonc` apunta a `./dist` como directorio de assets. Tras `npm run build`, despliega con Wrangler o con la integración Git de Cloudflare. `public/_headers` solo tiene efecto en producción (edge), no en local.
+
+## Crédito
+
+Tema base: starter `blog` de Astro, inspirado en [Bear Blog](https://github.com/HermanMartinus/bearblog/).

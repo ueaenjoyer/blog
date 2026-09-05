@@ -1,0 +1,3 @@
+Source: https://opencode.ai/docs/
+Asset: OpenCode TUI screenshot, downloaded locally on 2026-09-05.
+Used for the OpenCode review article; official source attribution is included in the article.

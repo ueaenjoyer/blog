@@ -8,14 +8,16 @@ import Header from '../components/Header.astro';
 import ShareLinks from '../components/ShareLinks.astro';
 import '../styles/layouts/blog-post.css';
 
-type Props = CollectionEntry<'blog'>['data'];
+type Props = CollectionEntry<'blog'>['data'] & {
+	lang?: string;
+};
 
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, lang = 'es-MX' } = Astro.props;
 ---
 
-<html lang="es">
+	<html lang={lang}>
 	<head>
-		<BaseHead title={title} description={description} />
+		<BaseHead title={title} description={description} image={heroImage} />
 	</head>
 
 	<body class="blog-post">
