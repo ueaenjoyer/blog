@@ -14,6 +14,10 @@ const blog = defineCollection({
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
 			heroImage: z.optional(image()),
+			// Optional SEO/i18n extensions. Existing posts keep working without them.
+			lang: z.enum(['es', 'en']).optional(),
+			translationKey: z.string().optional(),
+			heroImageAlt: z.string().optional(),
 		}),
 });
 

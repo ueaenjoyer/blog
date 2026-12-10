@@ -1,0 +1,130 @@
+---
+import Base from '../layouts/Base.astro';
+import AboutHeroImage from '../assets/mi-foto.jpg';
+import { PERSON, PERSON_ID, SITE_URL } from '../lib/seo';
+import '../styles/pages/blog.css';
+
+const title = 'John Cueva — Desarrollador en El Coca, Orellana';
+const description =
+	'John Paul Cueva Martínez es desarrollador web en El Coca, Orellana. Escribo sobre desarrollo, IA local, agentes documentales y open source.';
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		PERSON,
+		{
+			'@type': 'ProfilePage',
+			'@id': SITE_URL + '/sobre-mi/#profile',
+			url: SITE_URL + '/sobre-mi/',
+			name: title,
+			description,
+			inLanguage: 'es-EC',
+			mainEntity: { '@id': PERSON_ID },
+			breadcrumb: {
+				'@type': 'BreadcrumbList',
+				itemListElement: [
+					{ '@type': 'ListItem', position: 1, name: 'John Cueva', item: SITE_URL + '/' },
+					{ '@type': 'ListItem', position: 2, name: 'Sobre mí', item: SITE_URL + '/sobre-mi/' },
+				],
+			},
+		},
+	],
+};
+---
+
+<Base title={title} description={description} image={AboutHeroImage} imageAlt="John Cueva" lang="es-EC" jsonLd={jsonLd}>
+	<article class="prose-page">
+		<p class="eyebrow">Sobre mí</p>
+		<h1>John Cueva</h1>
+		<p class="lead">
+			Soy <strong>John Paul Cueva Martínez</strong>, desarrollador web en Puerto Francisco de
+			Orellana (El Coca), Orellana, Ecuador. Trabajo remoto y colaboro en proyectos de
+			software e IA aplicada.
+		</p>
+
+		<img src={AboutHeroImage.src} width={AboutHeroImage.width} height={AboutHeroImage.height} alt="John Cueva" class="about-photo" />
+
+		<p>
+			Me considero un friki con problemas de comunicación —algo trillado, lo sé, pero es lo que
+			hay—. Recientemente tuve una revelación: necesito empezar a crear y documentar las cosas
+			más importantes que hago. Este blog es ese espacio.
+		</p>
+
+		<h2>Qué hago</h2>
+		<ul>
+			<li>Desarrollo web con Astro, Python y FastAPI.</li>
+			<li>IA local y proveedores en la nube para leer documentos reales.</li>
+			<li>Agentes documentales: extracción, validación, revisión humana y cálculo.</li>
+			<li>Soporte técnico y automatización para equipos pequeños.</li>
+		</ul>
+
+		<h2>Formación</h2>
+		<p>
+			Estudio Tecnologías de la Información en la Universidad Estatal Amazónica (UEA). También
+			estoy en proceso de obtener la certificación
+			<strong>AI-103: Microsoft Certified – Azure AI Apps and Agents Developer Associate</strong>,
+			que valida la capacidad de diseñar, desarrollar y desplegar soluciones avanzadas de IA en
+			Azure usando Python y Microsoft Foundry.
+		</p>
+
+		<h2>Colaboraciones y proyectos</h2>
+		<p>
+			Documenté el agente documental de huella de carbono en
+			<a href="/blog/agente-documental-huella-carbono/">mi artículo sobre el proyecto</a> y
+			comparto el código de la mayoría de mis proyectos en
+			<a href="https://github.com/ueaenjoyer" target="_blank" rel="noopener">GitHub</a>. También
+			puedes conectar conmigo en
+			<a href="https://www.linkedin.com/in/johncuevadev/" target="_blank" rel="noopener">LinkedIn</a>.
+		</p>
+
+		<h2>Contacto</h2>
+		<p>
+			La forma más rápida de conectar es por LinkedIn o GitHub. Si quieres sugerir un tema para
+			el blog o conversar sobre una colaboración, escríbeme por ahí.
+		</p>
+	</article>
+</Base>
+
+<style>
+	.prose-page {
+		max-width: 720px;
+		margin: 0 auto;
+		padding: var(--space-xl) var(--space-md) var(--space-2xl);
+		line-height: 1.75;
+	}
+	.eyebrow {
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--color-accent);
+		margin: 0 0 var(--space-xs);
+	}
+	.prose-page h1 {
+		font-family: var(--font-display);
+		font-size: var(--text-4xl);
+		line-height: 1.15;
+		margin: 0 0 var(--space-md);
+	}
+	.lead {
+		font-size: var(--text-lg);
+		color: var(--color-text-muted);
+	}
+	.about-photo {
+		width: 100%;
+		max-height: 360px;
+		object-fit: cover;
+		object-position: top;
+		border-radius: var(--border-radius);
+		margin: var(--space-lg) 0;
+	}
+	.prose-page h2 {
+		font-family: var(--font-display);
+		font-size: var(--text-2xl);
+		margin-top: var(--space-xl);
+		margin-bottom: var(--space-sm);
+	}
+	.prose-page ul {
+		padding-left: var(--space-lg);
+	}
+</style>

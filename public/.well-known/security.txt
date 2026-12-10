@@ -1,0 +1,4 @@
+Contact: https://github.com/ueaenjoyer/blog/security/advisories
+Expires: 2027-12-10T00:00:00Z
+Preferred-Languages: es, en
+Canonical: https://blog.ionchino.lat/.well-known/security.txt

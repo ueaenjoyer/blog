@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+
+const title = 'Página no encontrada | John Cueva';
+const description = 'La página que buscas no existe o se movió. Vuelve al inicio, al blog, a proyectos o a sobre mí.';
+---
+
+<Base title={title} description={description} lang="es-EC" noindex>
+	<section class="not-found">
+		<p class="eyebrow">404</p>
+		<h1>Página no encontrada</h1>
+		<p class="lead">
+			La página que buscas no existe o se movió. Puedes volver al inicio o explorar
+			los artículos del blog.
+		</p>
+		<nav class="not-found-links" aria-label="Enlaces útiles">
+			<a href="/">Inicio</a>
+			<a href="/blog/">Blog</a>
+			<a href="/proyectos/">Proyectos</a>
+			<a href="/sobre-mi/">Sobre mí</a>
+		</nav>
+	</section>
+</Base>
+
+<style>
+	.not-found {
+		max-width: 720px;
+		margin: 0 auto;
+		padding: var(--space-3xl) var(--space-md) var(--space-2xl);
+		line-height: 1.75;
+	}
+	.eyebrow {
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--color-accent);
+		margin: 0 0 var(--space-xs);
+	}
+	.not-found h1 {
+		font-family: var(--font-display);
+		font-size: var(--text-4xl);
+		line-height: 1.15;
+		margin: 0 0 var(--space-md);
+	}
+	.lead {
+		font-size: var(--text-lg);
+		color: var(--color-text-muted);
+	}
+	.not-found-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-md);
+		margin-top: var(--space-xl);
+		font-family: var(--font-mono);
+		font-size: var(--text-sm);
+	}
+</style>

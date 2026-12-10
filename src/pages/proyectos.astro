@@ -1,0 +1,155 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE_URL } from '../lib/seo';
+import '../styles/pages/blog.css';
+
+const title = 'Proyectos de John Cueva — Desarrollo web e IA';
+const description =
+	'Proyectos de John Cueva: agente documental para huella de carbono y este blog en Astro + Cloudflare. Desarrollo web e IA local desde El Coca, Ecuador.';
+
+const projects = [
+	{
+		name: 'Agente documental de huella de carbono',
+		description:
+			'Extrae el consumo de electricidad y combustibles desde documentos reales (PDF, fotos, Excel, XML), valida los datos, pasa por revisión humana y calcula la huella Alcance 1 + Alcance 2 con factores oficiales de Ecuador.',
+		stack: 'Python · FastAPI · React · SQLite · Cloudflare Workers AI',
+		status: 'MVP / demo',
+		href: '/blog/agente-documental-huella-carbono/',
+		hrefLabel: 'Leer el artículo del proyecto',
+	},
+	{
+		name: 'Blog personal',
+		description:
+			'Este sitio: blog estático en Astro desplegado en Cloudflare Workers, con artículos en español (y algunos en inglés), RSS, sitemap y metadatos sociales.',
+		stack: 'Astro · Cloudflare Workers · GitHub',
+		status: 'Publicado',
+		href: 'https://github.com/ueaenjoyer/blog',
+		hrefLabel: 'Ver el repositorio',
+		external: true,
+	},
+];
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': 'CollectionPage',
+			'@id': SITE_URL + '/proyectos/#collection',
+			url: SITE_URL + '/proyectos/',
+			name: title,
+			description,
+			inLanguage: 'es-EC',
+			isPartOf: { '@id': SITE_URL + '/#website' },
+		},
+		{
+			'@type': 'ItemList',
+			itemListElement: projects.map((project, index) => ({
+				'@type': 'ListItem',
+				position: index + 1,
+				name: project.name,
+				url: new URL(project.href, SITE_URL).toString(),
+			})),
+		},
+	],
+};
+---
+
+<Base title={title} description={description} lang="es-EC" jsonLd={jsonLd}>
+	<section class="projects">
+		<p class="eyebrow">Proyectos</p>
+		<h1>Proyectos</h1>
+		<p class="lead">
+			Cosas que construyo y documento en el blog: desarrollo web, IA local y agentes
+			documentales desde El Coca, Orellana.
+		</p>
+
+		<ul class="project-list">
+			{
+				projects.map((project) => (
+					<li class="project-card">
+						<p class="project-status">{project.status}</p>
+						<h2>{project.name}</h2>
+						<p>{project.description}</p>
+						<p class="project-stack">{project.stack}</p>
+						<a
+							href={project.href}
+							{project.external ? { target: '_blank', rel: 'noopener' } : {}}
+						>
+							{project.hrefLabel}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+
+		<p class="projects-more">
+			El resto de experimentos y código abierto está en
+			<a href="https://github.com/ueaenjoyer" target="_blank" rel="noopener">GitHub</a>
+			y en los <a href="/blog/">artículos del blog</a>.
+		</p>
+	</section>
+</Base>
+
+<style>
+	.projects {
+		max-width: 720px;
+		margin: 0 auto;
+		padding: var(--space-xl) var(--space-md) var(--space-2xl);
+		line-height: 1.75;
+	}
+	.eyebrow {
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--color-accent);
+		margin: 0 0 var(--space-xs);
+	}
+	.projects h1 {
+		font-family: var(--font-display);
+		font-size: var(--text-4xl);
+		line-height: 1.15;
+		margin: 0 0 var(--space-md);
+	}
+	.lead {
+		font-size: var(--text-lg);
+		color: var(--color-text-muted);
+	}
+	.project-list {
+		list-style: none;
+		padding: 0;
+		margin: var(--space-xl) 0;
+		display: grid;
+		gap: var(--space-lg);
+	}
+	.project-card {
+		border: 1px solid var(--color-surface);
+		border-radius: var(--border-radius);
+		background: var(--color-surface);
+		padding: var(--space-lg);
+	}
+	.project-card h2 {
+		font-family: var(--font-display);
+		font-size: var(--text-2xl);
+		line-height: 1.25;
+		margin: 0 0 var(--space-sm);
+	}
+	.project-card p {
+		margin: 0 0 var(--space-sm);
+	}
+	.project-status {
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--color-accent);
+	}
+	.project-stack {
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		color: var(--color-text-muted);
+	}
+	.projects-more {
+		color: var(--color-text-muted);
+	}
+</style>

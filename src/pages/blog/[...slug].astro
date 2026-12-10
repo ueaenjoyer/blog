@@ -4,18 +4,40 @@ import BlogPost from '../../layouts/BlogPost.astro';
 
 export async function getStaticPaths() {
 	const posts = await getCollection('blog');
+	const siteUrl = 'https://blog.ionchino.lat';
+
+	const alternateFor = (current: CollectionEntry<'blog'>) => {
+		const currentKey =
+			current.data.translationKey ??
+			(current.id.startsWith('en/') ? current.id.replace(/^en\//, '') : current.id);
+		return posts
+			.filter((candidate) => {
+				const candidateKey =
+					candidate.data.translationKey ??
+					(candidate.id.startsWith('en/') ? candidate.id.replace(/^en\//, '') : candidate.id);
+				return candidateKey === currentKey;
+			})
+			.map((candidate) => ({
+				lang: candidate.id.startsWith('en/') ? 'en' : 'es',
+				href: `${siteUrl}/blog/${candidate.id}/`,
+			}));
+	};
+
 	return posts.map((post) => ({
 		params: { slug: post.id },
-		props: post,
+		props: { post, alternates: alternateFor(post) },
 	}));
 }
-type Props = CollectionEntry<'blog'>;
+type Props = {
+	post: CollectionEntry<'blog'>;
+	alternates: { lang: string; href: string }[];
+};
 
-const post = Astro.props;
+const { post, alternates } = Astro.props;
 const { Content } = await render(post);
-const lang = post.id.startsWith('en/') ? 'en' : 'es-MX';
+const lang = post.data.lang ?? (post.id.startsWith('en/') ? 'en' : 'es-EC');
 ---
 
-<BlogPost {...post.data} lang={lang}>
+<BlogPost {...post.data} lang={lang} alternates={alternates}>
 	<Content />
 </BlogPost>

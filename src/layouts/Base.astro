@@ -6,14 +6,35 @@ import Footer from '../components/Footer.astro';
 interface Props {
 	title: string;
 	description: string;
+	image?: import('astro').ImageMetadata;
+	imageAlt?: string;
+	type?: 'website' | 'article';
+	publishedTime?: Date;
+	modifiedTime?: Date;
+	lang?: string;
+	alternates?: { lang: string; href: string }[];
+	noindex?: boolean;
+	jsonLd?: unknown;
 }
 
-const { title, description } = Astro.props;
+const { title, description, image, imageAlt, type, publishedTime, modifiedTime, lang, alternates, noindex, jsonLd } = Astro.props;
 ---
 
-<html lang="es">
+<html lang={lang ?? 'es-EC'}>
 	<head>
-		<BaseHead title={title} description={description} />
+		<BaseHead
+			title={title}
+			description={description}
+			image={image}
+			imageAlt={imageAlt}
+			type={type}
+			publishedTime={publishedTime}
+			modifiedTime={modifiedTime}
+			lang={lang}
+			alternates={alternates}
+			noindex={noindex}
+			jsonLd={jsonLd}
+		/>
 	</head>
 	<body>
 		<Header />

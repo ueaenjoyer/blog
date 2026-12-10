@@ -2,6 +2,9 @@
 title: 'Cómo construí un agente documental para calcular la huella de carbono de una empresa'
 description: 'Una planilla de luz bien leída, un modelo de visión, validaciones aritméticas y un cálculo en código: así pasé de “una página con IA” a un agente documental que genera dashboard y PDF con trazabilidad.'
 pubDate: 2026-12-09
+lang: es
+translationKey: agente-documental-huella-carbono
+heroImageAlt: 'Dashboard de resultados: huella total, Alcance 1, Alcance 2 y serie mensual con datos sintéticos'
 heroImage: '../../assets/agente-huella-dashboard.webp'
 ---
 

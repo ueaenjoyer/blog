@@ -2,18 +2,27 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import FormattedDate from '../components/FormattedDate.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { websiteJsonLd } from '../lib/seo';
 import '../styles/pages/home.css';
 
 const posts = (await getCollection('blog')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
+
+const title = 'John Cueva — Desarrollador web e IA local en Ecuador';
+const description =
+	'Blog personal de John Cueva: desarrollo web, herramientas open source, IA local y agentes documentales desde El Coca, Orellana, Ecuador.';
 ---
 
-<Base title={SITE_TITLE} description={SITE_DESCRIPTION}>
+<Base title={title} description={description} lang="es-EC" jsonLd={websiteJsonLd()}>
 	<section class="hero" aria-label="Introducción">
 		<h1 class="hero-name">John Cueva<span class="cursor" aria-hidden="true"></span></h1>
 		<p class="hero-tagline">Escribo sobre las cosas que desarmo, armo y a veces rompo.</p>
+		<p class="hero-links">
+			<a href="/sobre-mi/">Sobre mí</a>
+			<span aria-hidden="true">·</span>
+			<a href="/proyectos/">Proyectos</a>
+		</p>
 	</section>
 
 	<section class="posts" aria-label="Artículos recientes">

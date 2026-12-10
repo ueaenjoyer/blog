@@ -2,6 +2,9 @@
 title: 'How I Built a Document Agent for Corporate Carbon Footprint Reports'
 description: 'A well-read electricity bill, a vision model, arithmetic validation, and calculations in code: how I moved from “a page with AI” to a document agent that produces a dashboard and PDF report with full traceability.'
 pubDate: 2026-12-09
+lang: en
+translationKey: agente-documental-huella-carbono
+heroImageAlt: 'Results dashboard: total footprint, Scope 1, Scope 2 and monthly series with synthetic data'
 heroImage: '../../../assets/agente-huella-dashboard.webp'
 ---
 
