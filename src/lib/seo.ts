@@ -35,6 +35,8 @@ export const PERSON = {
 		'Cloudflare Workers AI',
 		'Agentes documentales',
 		'Huella de carbono',
+		'PWA',
+		'Educación',
 	],
 } as const;
 
