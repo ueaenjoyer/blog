@@ -38,6 +38,7 @@ header nav {
 	font-size: var(--text-sm);
 	color: var(--color-text-muted);
 	text-decoration: none;
+	white-space: nowrap;
 	transition: color var(--duration) var(--ease-out);
 }
 
@@ -49,6 +50,9 @@ header nav {
 .gh-link {
 	display: flex;
 	align-items: center;
+	justify-content: center;
+	min-width: 24px;
+	min-height: 24px;
 }
 
 .gh-link svg {
@@ -57,4 +61,27 @@ header nav {
 
 .gh-link:hover {
 	color: var(--color-text);
+}
+
+@media (max-width: 360px) {
+	header nav {
+		padding-inline: var(--space-sm);
+	}
+
+	.wordmark {
+		font-size: var(--text-base);
+	}
+
+	.nav-links {
+		gap: var(--space-sm);
+	}
+
+	.nav-links a {
+		font-size: var(--text-xs);
+	}
+
+	.gh-link svg {
+		width: 18px;
+		height: 18px;
+	}
 }

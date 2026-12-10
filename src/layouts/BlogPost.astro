@@ -72,12 +72,12 @@ const jsonLd = blogPostingJsonLd({
 				<div class="prose">
 					<div class="title">
 						<div class="date">
-							<FormattedDate date={pubDate} />
+							<FormattedDate date={pubDate} lang={lang} />
 							{
 								updatedDate && (
 									<div class="last-updated-on">
 										{lang === 'en' ? 'Updated on' : 'Actualizado el'}{' '}
-										<FormattedDate date={updatedDate} />
+										<FormattedDate date={updatedDate} lang={lang} />
 									</div>
 								)
 							}

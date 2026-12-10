@@ -21,6 +21,9 @@ footer a {
 	color: var(--color-text-muted);
 	display: flex;
 	align-items: center;
+	justify-content: center;
+	min-width: 24px;
+	min-height: 24px;
 	transition: color var(--duration) var(--ease-out);
 }
 

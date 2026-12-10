@@ -16,9 +16,11 @@ const posts = (await getCollection('blog')).sort(
 		{
 			posts.map((post) => (
 				<li class="blog-item">
-					<time class="blog-date" datetime={post.data.pubDate.toISOString()}>
-						<FormattedDate date={post.data.pubDate} />
-					</time>
+					<FormattedDate
+						class="blog-date"
+						date={post.data.pubDate}
+						lang={post.data.lang ?? (post.id.startsWith('en/') ? 'en' : 'es-EC')}
+					/>
 					<div class="blog-content">
 						<a href={`/blog/${post.id}/`} class="blog-link">
 							<h2 class="blog-title">{post.data.title}</h2>

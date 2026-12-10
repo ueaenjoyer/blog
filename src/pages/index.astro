@@ -31,9 +31,11 @@ const description =
 			{
 				posts.map((post) => (
 					<li class="post-item">
-						<time class="post-date" datetime={post.data.pubDate.toISOString()}>
-							<FormattedDate date={post.data.pubDate} />
-						</time>
+						<FormattedDate
+							class="post-date"
+							date={post.data.pubDate}
+							lang={post.data.lang ?? (post.id.startsWith('en/') ? 'en' : 'es-EC')}
+						/>
 						<div class="post-content">
 							<a href={`/blog/${post.id}/`} class="post-link">
 								<h3 class="post-title">{post.data.title}</h3>

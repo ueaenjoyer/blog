@@ -1,17 +1,18 @@
 ---
 interface Props {
 	date: Date;
+	lang?: string;
+	class?: string;
 }
 
-const { date } = Astro.props;
+const { date, lang = 'es-EC', class: className } = Astro.props;
+const locale = lang === 'en' ? 'en-US' : 'es-EC';
+const formatted = date.toLocaleDateString(locale, {
+	year: 'numeric',
+	month: 'short',
+	day: 'numeric',
+	timeZone: 'UTC',
+});
 ---
 
-<time datetime={date.toISOString()}>
-	{
-		date.toLocaleDateString('en-us', {
-			year: 'numeric',
-			month: 'short',
-			day: 'numeric',
-		})
-	}
-</time>
+<time class={className} datetime={date.toISOString()}>{formatted}</time>

@@ -9,15 +9,17 @@
 	--mist: #e4e5ea;
 	--graphite: #5e6069;
 	--iris: #6c5ce7;
+	--iris-strong: #5f4fdd; /* variante accesible sobre fondos claros (AA) */
 	--peach: #fd7e50;
+	--rust: #a83a0a; /* hover cálido que mantiene contraste AA */
 
 	/* Semantic */
 	--color-text: var(--ink);
 	--color-text-muted: var(--graphite);
 	--color-bg: var(--cloud);
 	--color-surface: var(--mist);
-	--color-accent: var(--iris);
-	--color-accent-hover: var(--peach);
+	--color-accent: var(--iris-strong);
+	--color-accent-hover: var(--rust);
 
 	/* Type scale (major third — 1.25) */
 	--text-xs: 0.75rem;

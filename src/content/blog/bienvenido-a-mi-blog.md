@@ -5,9 +5,9 @@ pubDate: 2026-08-16
 heroImage: '../../assets/blog-placeholder-1.jpg'
 ---
 
-# ¡Hola mundo! 🚀
+## ¡Hola mundo! 🚀
 
-Bienvenido a mi blog personal. Este es el primer artículo y quiero aprovechar para contarte un poco sobre lo que encontrarás aquí, este creo es como mi tercer blog pero es el primero que publico abiertamente en mis redes.
+Bienvenido a mi blog personal. Este es el primer artículo y quiero aprovechar para contarte un poco sobre lo que encontrarás aquí. Este es, creo, mi tercer blog, pero es el primero que publico abiertamente en mis redes.
 
 ## ¿Por qué un blog?
 
@@ -18,22 +18,22 @@ Este blog será un espacio donde:
 - Comparto lo que voy aprendiendo sobre desarrollo web
 - Documento proyectos personales
 - Escribo sobre herramientas y tecnologías que me parecen interesantes
-- IA mucha IA es lo que esta de moda (frase chistosa burlona se que es importante pero hay mucha desiformacion y mal uso)
+- IA, mucha IA: es lo que está de moda (frase chistosa y burlona; sé que es importante, pero hay mucha desinformación y mal uso)
 
-## ¿Cómo esta hecho el blog?
+## ¿Cómo está hecho el blog?
 
 Este blog está construido con [Astro](https://astro.build/), un framework moderno que me permite escribir contenido en Markdown y generar un sitio estático súper rápido.
 
 Algunas de las tecnologías que me interesan y sobre las que escribiré:
 
 - **Python** - Lenguaje "sencillo" usado en gran parte para experimentos con modelos de lenguaje
-- **Kiro** - Asistente de IA para codigo
-- **Ollama / lmstudio / modelos locales** Poder ejecutar me llama mucho la antencion sobre todo por la privacidad y no tener que pagaqr una mensualidad 
+- **Kiro** - Asistente de IA para código
+- **Ollama / LM Studio / modelos locales** Ejecutar modelos localmente me llama mucho la atención, sobre todo por la privacidad y por no tener que pagar una mensualidad.
 - **Astro** - Para sitios estáticos y blogs
 - **Node.js** - Para el backend
 - **Git** - Control de versiones
 
-Si bien el codigo es en gran parte generado por modelos de lenguaje pre-entrenados los post del blog  son de mi autoria aveces ocupo un poco de ayuda solo para ordenas mis ideas.
+Si bien el código es en gran parte generado por modelos de lenguaje preentrenados, los posts del blog son de mi autoría; a veces uso un poco de ayuda solo para ordenar mis ideas.
 
 ## ¿Qué sigue?
 
